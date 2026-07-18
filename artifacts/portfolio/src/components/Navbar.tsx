@@ -33,7 +33,7 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-6 max-w-6xl flex items-center justify-between">
         <a href="#home" className="text-xl font-bold tracking-tight text-gray-900">
-          Alex Johnson<span className="text-primary">.</span>
+          Sriram Manikandan<span className="text-primary">.</span>
         </a>
 
         {/* Desktop Nav */}

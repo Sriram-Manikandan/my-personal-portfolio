@@ -5,22 +5,22 @@ const infoCards = [
   {
     icon: <MapPin className="text-primary" size={20} />,
     label: "Location",
-    value: "San Francisco, CA"
+    value: "Chennai, Tamil Nadu, India"
   },
   {
     icon: <Mail className="text-primary" size={20} />,
     label: "Email",
-    value: "alex.j@example.com"
+    value: "sriramtech2007@gmail.com"
   },
   {
     icon: <GraduationCap className="text-primary" size={20} />,
     label: "Degree",
-    value: "B.S. Computer Science"
+    value: "B.Tech CSE (AI Specialization)"
   },
   {
     icon: <Clock className="text-primary" size={20} />,
     label: "Availability",
-    value: "Summer 2025"
+    value: "Open to Internships"
   }
 ];
 
@@ -35,13 +35,21 @@ export default function About() {
             </h2>
             <div className="space-y-4 text-gray-600 text-lg font-light leading-relaxed">
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                I'm a second-year Computer Science & AI undergraduate at Kalvium — a work-integrated B.Tech program 
+                built in partnership with tech leaders from Google, Microsoft, Amazon, and more. From day one, the 
+                curriculum has been grounded in real-world application: daily sprints, industry workflows, and live 
+                project deployments.
               </p>
               <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                I independently build AI-powered tools aimed at democratizing access to technology for students 
+                outside the elite academic pipeline. My current focus is on full-stack web applications that leverage 
+                large language models to solve real problems — with a deep interest in prompt engineering, product 
+                design, and user-centered development.
               </p>
               <p>
-                Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida.
+                Beyond code, I care about the broader impact of technology — global policy, sustainable development, 
+                and community building. I'm also a Carnatic vocalist and a C1 Advanced English speaker certified by 
+                the British Council.
               </p>
             </div>
           </div>

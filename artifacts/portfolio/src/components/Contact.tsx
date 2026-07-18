@@ -28,15 +28,15 @@ export default function Contact() {
             </p>
             
             <div className="flex flex-col gap-6">
-              <a href="mailto:alex.j@example.com" className="flex items-center gap-4 text-gray-600 hover:text-primary transition-colors w-fit group">
+              <a href="mailto:sriramtech2007@gmail.com" className="flex items-center gap-4 text-gray-600 hover:text-primary transition-colors w-fit group">
                 <div className="w-12 h-12 rounded-full bg-gray-50 group-hover:bg-primary/10 flex items-center justify-center transition-colors">
                   <Mail size={20} />
                 </div>
-                <span className="font-medium">alex.j@example.com</span>
+                <span className="font-medium">sriramtech2007@gmail.com</span>
               </a>
               
               <div className="flex items-center gap-4 mt-4">
-                <a href="#" className="w-12 h-12 rounded-full bg-gray-50 hover:bg-primary hover:text-white flex items-center justify-center text-gray-600 transition-all">
+                <a href="https://github.com/Sriram-Manikandan" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-gray-50 hover:bg-primary hover:text-white flex items-center justify-center text-gray-600 transition-all">
                   <Github size={20} />
                 </a>
                 <a href="#" className="w-12 h-12 rounded-full bg-gray-50 hover:bg-[#0A66C2] hover:text-white flex items-center justify-center text-gray-600 transition-all">

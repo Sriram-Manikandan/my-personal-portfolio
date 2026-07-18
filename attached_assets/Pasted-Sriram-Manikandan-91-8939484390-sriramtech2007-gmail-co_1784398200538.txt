@@ -1,0 +1,57 @@
+Sriram Manikandan
++91 8939484390 | sriramtech2007@gmail.com | Chennai, Tamil Nadu, India
+LinkedIn | GitHub
+About Me
+A second-year Computer Science and AI undergraduate at Kalvium, a work-integrated B.Tech CSE program
+designed with tech leaders and built around real-world application from day one. Independently building
+AI-powered tools aimed at democratizing access to technology for students outside the elite academic pipeline.
+Passionate about using technology as a vehicle for broader social and global impact.
+Education
+B.Tech in Computer Science & Engineering (AI Specialization)
+Kalvium — Work-Integrated B.Tech CSE Program
+In partnership with AICTE & UGC-accredited universities | 2023 – Present | 2nd Year
+• Curriculum built with tech leaders from Google, Microsoft, Amazon, PhonePe, Zerodha and more
+• Real-world learning from Semester 1 — daily sprints, industry workflows, and live project deployments
+Higher Secondary Certificate (Class XII) — CBSE Board
+Completed 2023 | Score: 82.4% | Chennai, Tamil Nadu
+Projects
+IntelliProject — AI-Powered Project Idea Generator
+• Built an AI-powered full-stack web application that generates tailored software project ideas for students
+using large language models
+• Designed and developed the entire product independently — from backend architecture to frontend UI —
+with a focus on real-world usability
+• Implemented prompt engineering, retry/fallback mechanisms, and a dark-themed responsive React
+interface
+• Working toward deployment for real users, with authentication and database integration as active
+milestones
+GitHub: github.com/Sriram-Manikandan
+MediGuide — AI-Powered Medical Guidance Tool (Hackathon)
+• Built at Hackerz 2026, a national-level technical symposium, under the Build A Bot programme
+• Given the prompt 'MediGuide' and delivered a working AI-powered medical guidance solution within a
+strict time limit
+• Used Claude AI, Streamlit, and CSS to design and ship a functional prototype under competitive
+conditions
+Event: Hackerz — Build A Bot Programme | February 9, 2026
+Technical Skills
+• Languages: Python, JavaScript
+• Frontend: React, Vite, Tailwind CSS
+• Backend: FastAPI, Node.js, Express.js
+• AI/ML: Large Language Models, Prompt Engineering, Groq API
+• Tools & Platforms: Git, GitHub, Docker (learning), Vercel, Railway
+Certifications & Achievements
+• British Council English Proficiency Assessment — C1 Advanced (Core Skills), B2 Upper Intermediate
+(Speaking)
+• Certificate of Participation — Hackerz National-Level Technical Symposium, Build A Bot Programme (Feb
+2026)
+Industry Exposure
+• Attended multiple technical meetups and company visits during the pre-college period, gaining early
+exposure to professional tech environments and industry workflows
+Languages
+• Tamil — Native
+• English — C1 Advanced (British Council Certified)
+Interests & Goals
+• Building AI tools that lower barriers for students outside the elite academic pipeline
+• Mentoring and community building around technology and innovation
+• Global policy dialogue at the intersection of technology and sustainable development
+• Public speaking and effective communication across diverse audiences
+• Carnatic music — classical South Indian vocal tradition

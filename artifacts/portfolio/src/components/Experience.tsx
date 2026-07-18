@@ -4,17 +4,17 @@ import { Briefcase } from 'lucide-react';
 const experiences = [
   {
     id: 1,
-    company: "Tech Corp Inc.",
-    role: "Software Engineering Intern",
-    period: "Jun 2024 – Aug 2024",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    company: "Hackerz — National-Level Technical Symposium",
+    role: "Build A Bot Programme Participant",
+    period: "February 9, 2026",
+    description: "Competed in the Build A Bot programme at Hackerz 2026, a national-level technical symposium. Given the prompt 'MediGuide', independently designed and delivered a working AI-powered medical guidance tool within a strict time limit — using Claude AI, Streamlit, and CSS. Received a Certificate of Participation."
   },
   {
     id: 2,
-    company: "Startup Solutions LLC",
-    role: "Frontend Developer Intern",
-    period: "Jan 2024 – May 2024",
-    description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    company: "Pre-College Technical Exposure",
+    role: "Industry Meetups & Company Visits",
+    period: "2021 – 2023",
+    description: "Attended multiple technical meetups and company visits during the pre-college period, gaining early exposure to professional tech environments, engineering team workflows, and industry best practices. This early exposure shaped a real-world-first mindset toward building software."
   }
 ];
 
@@ -30,7 +30,7 @@ export default function Experience() {
         </div>
 
         <div className="space-y-12 relative before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-200 before:to-transparent">
-          {experiences.map((exp, index) => (
+          {experiences.map((exp) => (
             <div key={exp.id} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
               
               <div className="flex items-center justify-center w-12 h-12 rounded-full border-4 border-white bg-gray-100 text-gray-400 group-hover:text-primary group-hover:bg-primary/10 transition-colors shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">

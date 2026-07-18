@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="container mx-auto px-6 max-w-5xl flex flex-col items-center text-center">
         
         <a href="#home" className="text-2xl font-bold tracking-tight mb-8">
-          Alex Johnson<span className="text-primary">.</span>
+          Sriram Manikandan<span className="text-primary">.</span>
         </a>
         
         <nav className="mb-10 flex flex-wrap justify-center gap-x-8 gap-y-4">
@@ -26,7 +26,7 @@ export default function Footer() {
         
         <div className="flex flex-col md:flex-row items-center justify-between w-full max-w-md gap-4">
           <p className="text-gray-500 text-sm">
-            &copy; {new Date().getFullYear()} Alex Johnson. All rights reserved.
+            &copy; {new Date().getFullYear()} Sriram Manikandan. All rights reserved.
           </p>
           
           <button 

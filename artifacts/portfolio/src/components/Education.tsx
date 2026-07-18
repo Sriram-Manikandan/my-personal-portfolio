@@ -4,17 +4,17 @@ import { BookOpen } from 'lucide-react';
 const education = [
   {
     id: 1,
-    institution: "State University",
-    degree: "B.S. Computer Science",
-    period: "Aug 2022 – May 2026",
-    description: "Relevant Coursework: Data Structures, Algorithms, Web Development, Database Systems. Dean's List Fall 2022 - Spring 2024."
+    institution: "Kalvium — Work-Integrated B.Tech CSE Program",
+    degree: "B.Tech in Computer Science & Engineering (AI Specialization)",
+    period: "2023 – Present",
+    description: "Currently in 2nd year of a work-integrated B.Tech program built in partnership with AICTE & UGC-accredited universities. Curriculum co-designed with tech leaders from Google, Microsoft, Amazon, PhonePe, and Zerodha. Real-world learning from Semester 1 — daily sprints, industry workflows, and live project deployments."
   },
   {
     id: 2,
-    institution: "City College",
-    degree: "A.S. Information Technology",
-    period: "Aug 2020 – May 2022",
-    description: "Graduated with Honors. Focused on foundational programming concepts, computer architecture, and introductory software engineering."
+    institution: "CBSE Board — Chennai, Tamil Nadu",
+    degree: "Higher Secondary Certificate (Class XII)",
+    period: "Completed 2023",
+    description: "Scored 82.4% in the CBSE Class XII board examinations. Developed strong foundations in Mathematics and Computer Science, which laid the groundwork for pursuing an AI-specialization engineering degree."
   }
 ];
 
@@ -37,8 +37,8 @@ export default function Education() {
             >
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-gray-900 mb-1">{item.degree}</h3>
-                <h4 className="text-lg text-gray-700 font-medium mb-4">{item.institution}</h4>
-                <p className="text-gray-500 font-light leading-relaxed">
+                <h4 className="text-base text-gray-700 font-medium mb-4">{item.institution}</h4>
+                <p className="text-gray-500 font-light leading-relaxed text-sm">
                   {item.description}
                 </p>
               </div>

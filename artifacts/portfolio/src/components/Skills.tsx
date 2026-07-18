@@ -1,17 +1,17 @@
 import React from 'react';
-import { Code2, Database, Layout, Terminal, Server, Braces, Binary, FileCode2, Blocks, Cpu } from 'lucide-react';
+import { Code2, Database, Layout, Terminal, Server, Braces, Cpu, GitBranch, Zap, Globe } from 'lucide-react';
 
 const skills = [
-  { name: 'React', description: 'Advanced UI', icon: <Blocks size={18} className="text-blue-500" /> },
+  { name: 'Python', description: 'Primary language', icon: <Terminal size={18} className="text-blue-500" /> },
   { name: 'JavaScript', description: 'ES6+', icon: <Braces size={18} className="text-yellow-500" /> },
-  { name: 'Python', description: 'Data & Scripting', icon: <Terminal size={18} className="text-blue-400" /> },
-  { name: 'Java', description: 'Backend', icon: <Binary size={18} className="text-red-500" /> },
-  { name: 'C++', description: 'Systems', icon: <Cpu size={18} className="text-indigo-500" /> },
-  { name: 'HTML5', description: 'Semantic Markup', icon: <Layout size={18} className="text-orange-500" /> },
-  { name: 'CSS3', description: 'Styling', icon: <FileCode2 size={18} className="text-blue-400" /> },
-  { name: 'Tailwind CSS', description: 'Utility-first', icon: <Code2 size={18} className="text-cyan-400" /> },
-  { name: 'Git', description: 'Version Control', icon: <Server size={18} className="text-gray-700" /> },
-  { name: 'SQL', description: 'Databases', icon: <Database size={18} className="text-emerald-500" /> },
+  { name: 'React', description: 'UI development', icon: <Layout size={18} className="text-cyan-500" /> },
+  { name: 'Vite', description: 'Build tooling', icon: <Zap size={18} className="text-purple-500" /> },
+  { name: 'Tailwind CSS', description: 'Utility-first', icon: <Code2 size={18} className="text-teal-500" /> },
+  { name: 'FastAPI', description: 'Python backend', icon: <Server size={18} className="text-green-500" /> },
+  { name: 'Node.js', description: 'JS runtime', icon: <Cpu size={18} className="text-lime-600" /> },
+  { name: 'Express.js', description: 'Web framework', icon: <Globe size={18} className="text-gray-600" /> },
+  { name: 'Git & GitHub', description: 'Version control', icon: <GitBranch size={18} className="text-orange-500" /> },
+  { name: 'Groq / LLMs', description: 'AI & Prompt Eng.', icon: <Database size={18} className="text-indigo-500" /> },
 ];
 
 export default function Skills() {
@@ -21,7 +21,7 @@ export default function Skills() {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Technical Skills</h2>
           <p className="text-gray-500 max-w-2xl mx-auto text-lg font-light">
-            Technologies and tools I work with to bring ideas to life.
+            Technologies and tools I work with to build AI-powered products.
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export default function Skills() {
               <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
                 {skill.icon}
               </div>
-              <h3 className="text-gray-900 font-semibold mb-1">{skill.name}</h3>
+              <h3 className="text-gray-900 font-semibold mb-1 text-center">{skill.name}</h3>
               <p className="text-xs text-gray-500 text-center">{skill.description}</p>
             </div>
           ))}
