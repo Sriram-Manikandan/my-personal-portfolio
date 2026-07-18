@@ -1,0 +1,53 @@
+import React from 'react';
+import { ArrowRight, FileText } from 'lucide-react';
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative pt-32 pb-20 md:pt-48 md:pb-32 flex flex-col items-center justify-center text-center px-6 min-h-[90vh]"
+    >
+      <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-50"></div>
+      
+      <div className="max-w-3xl mx-auto flex flex-col items-center">
+        <div className="relative mb-8">
+          <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white shadow-lg">
+            <img
+              src="https://placehold.co/200x200/e2e8f0/94a3b8?text=AJ"
+              alt="Alex Johnson"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="absolute bottom-0 right-0 md:bottom-2 md:right-2 w-6 h-6 md:w-8 md:h-8 bg-green-500 border-2 md:border-4 border-white rounded-full flex items-center justify-center" title="Available for work">
+            <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+          </div>
+        </div>
+
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6 leading-tight">
+          Hi, I'm Alex Johnson. <br className="hidden md:block" />
+          <span className="text-gray-400 font-medium">Aspiring Software Engineer</span>
+        </h1>
+        
+        <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl font-light leading-relaxed">
+          I am a Computer Science student dedicated to building clean, efficient, and user-centered applications. 
+          Driven by curiosity and a commitment to detail. Let's build something meaningful together.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <a
+            href="#contact"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+          >
+            Contact Me <ArrowRight size={16} />
+          </a>
+          <a
+            href="#"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white border border-gray-200 px-8 py-3.5 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 hover:text-gray-900 transition-all duration-200"
+          >
+            <FileText size={16} /> Download Resume
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
