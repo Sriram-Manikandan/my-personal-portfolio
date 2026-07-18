@@ -33,9 +33,9 @@ export default function Hero() {
         <div className="relative mb-8">
           <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-lg">
             <img
-              src="https://placehold.co/200x200/e2e8f0/94a3b8?text=SM"
+              src="/sriram.jpeg"
               alt="Sriram Manikandan"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           </div>
           <div
