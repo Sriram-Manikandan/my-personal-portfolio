@@ -1,16 +1,41 @@
 import React, { useState } from 'react';
 import { Send, Github, Linkedin, Mail } from 'lucide-react';
 
-export default function Contact() {
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
-  const handleSubmit = (e: React.FormEvent) => {
+export default function Contact() {
+  const [formState, setFormState] = useState<FormState>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [fields, setFields] = useState({ name: '', email: '', message: '' });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFields((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormStatus('submitting');
-    setTimeout(() => {
-      setFormStatus('success');
-      setTimeout(() => setFormStatus('idle'), 3000);
-    }, 1000);
+    setFormState('submitting');
+    setErrorMsg('');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+      });
+
+      if (res.ok) {
+        setFormState('success');
+        setFields({ name: '', email: '', message: '' });
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setErrorMsg((data as { error?: string }).error ?? 'Something went wrong. Please try again.');
+        setFormState('error');
+      }
+    } catch {
+      setErrorMsg('Network error. Please check your connection and try again.');
+      setFormState('error');
+    }
   };
 
   return (
@@ -18,6 +43,7 @@ export default function Contact() {
       <div className="container mx-auto px-6 max-w-5xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
 
+          {/* Left column */}
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">Get In Touch</h2>
             <p className="text-gray-500 dark:text-gray-400 text-lg font-light leading-relaxed mb-10">
@@ -57,8 +83,9 @@ export default function Contact() {
             </div>
           </div>
 
+          {/* Right column — form */}
           <div className="bg-gray-50 dark:bg-gray-800 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm">
-            {formStatus === 'success' ? (
+            {formState === 'success' ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12">
                 <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mb-6">
                   <Send size={24} />
@@ -76,6 +103,8 @@ export default function Contact() {
                     type="text"
                     id="name"
                     required
+                    value={fields.name}
+                    onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 placeholder:text-gray-400"
                     placeholder="John Doe"
                   />
@@ -88,6 +117,8 @@ export default function Contact() {
                     type="email"
                     id="email"
                     required
+                    value={fields.email}
+                    onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 placeholder:text-gray-400"
                     placeholder="john@example.com"
                   />
@@ -100,16 +131,23 @@ export default function Contact() {
                     id="message"
                     required
                     rows={4}
+                    value={fields.message}
+                    onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 resize-none placeholder:text-gray-400"
                     placeholder="Hello, I'd like to talk about..."
                   ></textarea>
                 </div>
+
+                {formState === 'error' && (
+                  <p className="text-sm text-red-500 dark:text-red-400 -mt-2">{errorMsg}</p>
+                )}
+
                 <button
                   type="submit"
-                  disabled={formStatus === 'submitting'}
+                  disabled={formState === 'submitting'}
                   className="w-full bg-primary text-white font-medium py-3.5 rounded-xl hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2 shadow-sm"
                 >
-                  {formStatus === 'submitting' ? 'Sending...' : <><Send size={18} /> Send Message</>}
+                  {formState === 'submitting' ? 'Sending…' : <><Send size={18} /> Send Message</>}
                 </button>
               </form>
             )}
