@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Send, Github, Linkedin, Mail } from 'lucide-react';
 
 export default function Contact() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
@@ -46,16 +46,12 @@ export default function Contact() {
                   <Github size={20} />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/in/srirammanikandan/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-12 h-12 rounded-full bg-gray-50 dark:bg-gray-800 hover:bg-[#0A66C2] hover:text-white flex items-center justify-center text-gray-600 dark:text-gray-400 transition-all"
                 >
                   <Linkedin size={20} />
-                </a>
-                <a
-                  href="#"
-                  className="w-12 h-12 rounded-full bg-gray-50 dark:bg-gray-800 hover:bg-black hover:text-white flex items-center justify-center text-gray-600 dark:text-gray-400 transition-all"
-                >
-                  <Twitter size={20} />
                 </a>
               </div>
             </div>

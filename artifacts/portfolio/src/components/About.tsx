@@ -5,17 +5,17 @@ const infoCards = [
   {
     icon: <MapPin className="text-primary" size={20} />,
     label: 'Location',
-    value: 'Chennai, Tamil Nadu, India',
+    value: <>Chennai, Tamil Nadu,<br />India</>,
   },
   {
     icon: <Mail className="text-primary" size={20} />,
     label: 'Email',
-    value: 'sriramsthoughts@gmail.com',
+    value: <>sriramsthoughts<br />@gmail.com</>,
   },
   {
     icon: <GraduationCap className="text-primary" size={20} />,
     label: 'Degree',
-    value: 'B.Tech CSE (AI Specialization)',
+    value: <>B.Tech CSE<br />(AI Specialization)</>,
   },
   {
     icon: <Clock className="text-primary" size={20} />,

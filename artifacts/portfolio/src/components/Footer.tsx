@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Twitter } from 'lucide-react';
+import { ArrowUp, Github, Linkedin } from 'lucide-react';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -33,16 +33,12 @@ export default function Footer() {
             <Github size={18} />
           </a>
           <a
-            href="#"
+            href="https://www.linkedin.com/in/srirammanikandan/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-10 h-10 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
           >
             <Linkedin size={18} />
-          </a>
-          <a
-            href="#"
-            className="w-10 h-10 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
-          >
-            <Twitter size={18} />
           </a>
         </div>
 

@@ -4,6 +4,23 @@ import { ArrowRight, FileText } from 'lucide-react';
 const RESUME_URL =
   'https://d8it4huxumps7.cloudfront.net/uploads/profileData/files/1715983-52916973/6a5bbe9475068_sriram_manikandan_resume.pdf';
 
+async function downloadResume() {
+  try {
+    const res = await fetch(RESUME_URL);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Sriram_Manikandan_Resume.pdf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch {
+    window.open(RESUME_URL, '_blank');
+  }
+}
+
 export default function Hero() {
   return (
     <section
@@ -46,14 +63,12 @@ export default function Hero() {
           >
             Contact Me <ArrowRight size={16} />
           </a>
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={downloadResume}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-8 py-3.5 text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 transition-all duration-200"
           >
             <FileText size={16} /> Download Resume
-          </a>
+          </button>
         </div>
       </div>
     </section>
