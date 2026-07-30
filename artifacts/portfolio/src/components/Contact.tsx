@@ -1,15 +1,23 @@
 import React, { useState } from 'react';
 import { Send, Github, Linkedin, Mail } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+
+// ─── EmailJS Config ─────────────────────────────────────────────────────────
+// Replace these with your actual IDs from https://www.emailjs.com/
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  || 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY';
+// ────────────────────────────────────────────────────────────────────────────
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 export default function Contact() {
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMsg, setErrorMsg] = useState('');
-  const [fields, setFields] = useState({ name: '', email: '', message: '' });
+  const [fields, setFields] = useState({ name: '', from_email: '', message: '' });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFields((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+    setFields((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -17,23 +25,32 @@ export default function Contact() {
     setFormState('submitting');
     setErrorMsg('');
 
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
-      });
+    // Build a formatted timestamp in the sender's locale
+    const now = new Date();
+    const sentTime = now.toLocaleString('en-IN', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
 
-      if (res.ok) {
-        setFormState('success');
-        setFields({ name: '', email: '', message: '' });
-      } else {
-        const data = await res.json().catch(() => ({}));
-        setErrorMsg((data as { error?: string }).error ?? 'Something went wrong. Please try again.');
-        setFormState('error');
-      }
-    } catch {
-      setErrorMsg('Network error. Please check your connection and try again.');
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name:       fields.name,        // {{name}} in template body
+          email:      fields.from_email,  // {{email}} in template body
+          from_email: fields.from_email,  // {{from_email}} for Reply-To header
+          message:    fields.message,     // {{message}} in template body
+          time:       sentTime,           // {{time}} in template body
+          title:      'New Portfolio Message', // {{title}} in subject line
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      );
+      setFormState('success');
+      setFields({ name: '', from_email: '', message: '' });
+    } catch (err: unknown) {
+      console.error('EmailJS error:', err);
+      setErrorMsg('Failed to send message. Please try emailing me directly.');
       setFormState('error');
     }
   };
@@ -53,13 +70,13 @@ export default function Contact() {
 
             <div className="flex flex-col gap-6">
               <a
-                href="mailto:sriramsthoughts@gmail.com"
+                href="mailto:sriramtech2007@gmail.com"
                 className="flex items-center gap-4 text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors w-fit group"
               >
                 <div className="w-12 h-12 rounded-full bg-gray-50 dark:bg-gray-800 group-hover:bg-primary/10 flex items-center justify-center transition-colors">
                   <Mail size={20} />
                 </div>
-                <span className="font-medium text-sm">sriramsthoughts@gmail.com</span>
+                <span className="font-medium text-sm">sriramtech2007@gmail.com</span>
               </a>
 
               <div className="flex items-center gap-4 mt-4">
@@ -92,6 +109,12 @@ export default function Contact() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Message Sent!</h3>
                 <p className="text-gray-500 dark:text-gray-400">Thank you for reaching out. I'll get back to you soon.</p>
+                <button
+                  onClick={() => setFormState('idle')}
+                  className="mt-6 text-sm text-primary hover:underline"
+                >
+                  Send another message
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-6">
@@ -102,6 +125,7 @@ export default function Contact() {
                   <input
                     type="text"
                     id="name"
+                    name="name"
                     required
                     value={fields.name}
                     onChange={handleChange}
@@ -110,14 +134,15 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                  <label htmlFor="from_email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                     Email
                   </label>
                   <input
                     type="email"
-                    id="email"
+                    id="from_email"
+                    name="from_email"
                     required
-                    value={fields.email}
+                    value={fields.from_email}
                     onChange={handleChange}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 placeholder:text-gray-400"
                     placeholder="john@example.com"
@@ -129,6 +154,7 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="message"
+                    name="message"
                     required
                     rows={4}
                     value={fields.message}
@@ -138,8 +164,14 @@ export default function Contact() {
                   ></textarea>
                 </div>
 
+
                 {formState === 'error' && (
-                  <p className="text-sm text-red-500 dark:text-red-400 -mt-2">{errorMsg}</p>
+                  <p className="text-sm text-red-500 dark:text-red-400 -mt-2">
+                    {errorMsg}{' '}
+                    <a href="mailto:sriramtech2007@gmail.com" className="underline hover:text-red-600">
+                      sriramtech2007@gmail.com
+                    </a>
+                  </p>
                 )}
 
                 <button
@@ -147,7 +179,17 @@ export default function Contact() {
                   disabled={formState === 'submitting'}
                   className="w-full bg-primary text-white font-medium py-3.5 rounded-xl hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2 shadow-sm"
                 >
-                  {formState === 'submitting' ? 'Sending…' : <><Send size={18} /> Send Message</>}
+                  {formState === 'submitting' ? (
+                    <>
+                      <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                      </svg>
+                      Sending…
+                    </>
+                  ) : (
+                    <><Send size={18} /> Send Message</>
+                  )}
                 </button>
               </form>
             )}

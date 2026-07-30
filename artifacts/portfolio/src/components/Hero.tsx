@@ -30,8 +30,8 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 h-full w-full bg-white dark:bg-gray-900 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#374151_1px,transparent_1px)] [background-size:16px_16px] opacity-50"></div>
 
       <div className="max-w-3xl mx-auto flex flex-col items-center">
-        <div className="relative mb-8">
-          <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-lg">
+        <div className="relative mb-8 -mt-8 md:-mt-12">
+          <div className="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-4 md:border-8 border-white dark:border-gray-800 shadow-xl">
             <img
               src="/sriram.jpeg"
               alt="Sriram Manikandan"
@@ -39,10 +39,10 @@ export default function Hero() {
             />
           </div>
           <div
-            className="absolute bottom-0 right-0 md:bottom-2 md:right-2 w-6 h-6 md:w-8 md:h-8 bg-green-500 border-2 md:border-4 border-white dark:border-gray-800 rounded-full flex items-center justify-center"
+            className="absolute bottom-2 right-2 md:bottom-4 md:right-4 w-10 h-10 md:w-12 md:h-12 bg-green-500 border-4 border-white dark:border-gray-800 rounded-full flex items-center justify-center shadow-sm"
             title="Available for internships"
           >
-            <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+            <div className="w-3 h-3 md:w-3.5 md:h-3.5 bg-white rounded-full animate-pulse"></div>
           </div>
         </div>
 
