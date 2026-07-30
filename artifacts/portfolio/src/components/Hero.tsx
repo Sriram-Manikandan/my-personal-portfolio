@@ -35,7 +35,8 @@ export default function Hero() {
             <img
               src="/sriram.jpeg"
               alt="Sriram Manikandan"
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top transform-gpu"
+              style={{ imageRendering: 'high-quality', WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}
             />
           </div>
           <div
